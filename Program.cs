@@ -20,10 +20,15 @@ try
 {
     using var client = new HttpClient();
     var content = await client.GetStringAsync(url);
-
+    
+    content = content
+        .Replace("\"//", "\"https://")
+        .Replace("\"/", $"\"{url}/");
+    
     var documentsPath = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
     var filePath = Path.Combine(documentsPath, "downloaded.html");
-
+    
+    
     await File.WriteAllTextAsync(filePath, content);
     Console.WriteLine($"Website content saved to: {filePath}");
 
